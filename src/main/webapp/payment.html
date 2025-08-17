@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Payment - Homify</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div style="font-weight:700;font-size:1.3rem;letter-spacing:1px;">Homify</div>
+        <div class="nav-links">
+            <a href="customer-dashboard">Dashboard</a>
+            <a href="logout">Logout</a>
+            <a href="index.html">Home</a>
+        </div>
+    </div>
+    <div class="container" style="max-width:420px;margin-top:7rem;">
+        <div class="card" style="text-align:center;">
+            <h2 style="color:#007bff;">Room Payment</h2>
+            <form id="paymentForm">
+                <label for="duration">Booking Duration (months):</label>
+                <select id="duration" name="duration" class="duration-select" required>
+                    <option value="1">1 Month</option>
+                    <option value="2">2 Months</option>
+                    <option value="3">3 Months</option>
+                    <option value="6">6 Months</option>
+                    <option value="12">12 Months</option>
+                </select>
+                <div class="pay-options">
+                    <button type="button" class="pay-btn" onclick="pay('bkash')">bKash</button>
+                    <button type="button" class="pay-btn" onclick="pay('nagad')">Nagad</button>
+                    <button type="button" class="pay-btn" onclick="pay('cash')">Cash</button>
+                    <button type="button" class="pay-btn" onclick="pay('card')">Card</button>
+                </div>
+            </form>
+            <div id="successMsg" class="success-msg" style="display:none;"></div>
+        </div>
+    </div>
+    <script>
+        function getQueryParam(name) {
+            const url = new URL(window.location.href);
+            return url.searchParams.get(name);
+        }
+        function pay(method) {
+            const roomId = getQueryParam('roomId');
+            const duration = document.getElementById('duration').value;
+            // Simulate payment and booking
+            fetch('BookRoomServlet', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `roomId=${encodeURIComponent(roomId)}&duration=${encodeURIComponent(duration)}`
+            })
+            .then(res => res.text())
+            .then(() => {
+                document.getElementById('successMsg').innerText = 'Payment Successful! Redirecting to dashboard...';
+                document.getElementById('successMsg').style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'customer-dashboard';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,122 @@
+<web-app>
+  <!-- Security Filter -->
+  <filter>
+    <filter-name>SecurityFilter</filter-name>
+    <filter-class>Homify.copy.SecurityFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>SecurityFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  
+  <!-- Session Configuration -->
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+  <servlet>
+    <servlet-name>RegisterServlet</servlet-name>
+    <servlet-class>Homify.copy.RegisterServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RegisterServlet</servlet-name>
+    <url-pattern>/RegisterServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>Homify.copy.LoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LoginServlet</servlet-name>
+    <url-pattern>/LoginServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>UploadRoomServlet</servlet-name>
+    <servlet-class>Homify.copy.UploadRoomServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UploadRoomServlet</servlet-name>
+    <url-pattern>/UploadRoomServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ViewRoomsServlet</servlet-name>
+    <servlet-class>Homify.copy.ViewRoomsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ViewRoomsServlet</servlet-name>
+    <url-pattern>/ViewRoomsServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>SearchRoomsServlet</servlet-name>
+    <servlet-class>Homify.copy.SearchRoomsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SearchRoomsServlet</servlet-name>
+    <url-pattern>/SearchRoomsServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>BookRoomServlet</servlet-name>
+    <servlet-class>Homify.copy.BookRoomServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>BookRoomServlet</servlet-name>
+    <url-pattern>/BookRoomServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>HomeServlet</servlet-name>
+    <servlet-class>Homify.copy.HomeServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>HomeServlet</servlet-name>
+    <url-pattern>/home</url-pattern>
+  </servlet-mapping>
+    <servlet>
+    <servlet-name>OwnerDashboardServlet</servlet-name>
+    <servlet-class>Homify.copy.OwnerDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>OwnerDashboardServlet</servlet-name>
+    <url-pattern>/owner-dashboard</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>CustomerDashboardServlet</servlet-name>
+    <servlet-class>Homify.copy.CustomerDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>CustomerDashboardServlet</servlet-name>
+    <url-pattern>/customer-dashboard</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>Homify.copy.LogoutServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/logout</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>CancelBookingServlet</servlet-name>
+    <servlet-class>Homify.copy.CancelBookingServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>CancelBookingServlet</servlet-name>
+    <url-pattern>/CancelBookingServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ImageServlet</servlet-name>
+    <servlet-class>Homify.copy.ImageServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ImageServlet</servlet-name>
+    <url-pattern>/images/*</url-pattern>
+  </servlet-mapping>
+</web-app>

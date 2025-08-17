@@ -1,0 +1,301 @@
+/* Homify Modern Global Styles */
+:root {
+  --primary: #007bff;
+  --primary-dark: #0056b3;
+  --danger: #dc3545;
+  --success: #28a745;
+  --bg: #f4f6f8;
+  --card-bg: #fff;
+  --shadow: 0 6px 32px rgba(0,0,0,0.10);
+  --radius: 16px;
+  --transition: 0.2s;
+}
+body {
+  background: #f4f6f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  z-index: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('logo.png') no-repeat center center;
+  background-size: cover;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 1.1rem 2vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 0.3rem 1.2rem;
+  flex-wrap: wrap;
+  max-width: 100vw;
+}
+.nav-links a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.08rem;
+  transition: color 0.18s;
+  white-space: nowrap;
+}
+.nav-links a:hover {
+  color: #0056b3;
+}
+.container {
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.10);
+  padding: 2.5rem 2rem;
+  margin: 0 auto;
+}
+.btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 120px;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #0056b3;
+}
+.btn-outline {
+  background: #fff;
+  color: #007bff;
+  border: 2px solid #007bff;
+}
+.btn-outline:hover {
+  background: #e6f0ff;
+}
+.btn-secondary {
+  background: #6c757d;
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: #495057;
+}
+form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 500;
+}
+form input, form textarea, form select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #f9f9f9;
+  transition: border 0.2s;
+}
+form input:focus, form textarea:focus, form select:focus {
+  border: 1.5px solid #007bff;
+  outline: none;
+  background: #fff;
+}
+input[type="submit"], button[type="submit"] {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+input[type="submit"]:hover, button[type="submit"]:hover {
+  background: #0056b3;
+}
+.dropdown {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+.dropdown-btn {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f9f9f9;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dropdown-btn:after {
+  content: '\25BC';
+  font-size: 1rem;
+  color: #888;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 110%;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  z-index: 10;
+  padding: 0.5rem 0;
+}
+.dropdown-content label {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: 400;
+  color: #333;
+}
+.dropdown-content label:hover {
+  background: #f0f4ff;
+}
+.dropdown.open .dropdown-content {
+  display: block;
+}
+.dropdown-content input[type="checkbox"] {
+  margin-right: 0.7rem;
+}
+.success-msg {
+  color: #28a745;
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 700px) {
+  .container {
+    padding: 0 0.5rem;
+  }
+  .card {
+    padding: 1.2rem 0.5rem;
+  }
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1vw;
+  }
+  .nav-links a {
+    margin-left: 1rem;
+    font-size: 1rem;
+  }
+}
+.room-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  background: #eaeaea;
+}
+.room-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.room-desc {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.room-info {
+  font-size: 0.98rem;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+.booked-by, .badge-success {
+  color: var(--success);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.badge-danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+.search-btn, .upload-btn, .pay-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+  margin-top: 0.5rem;
+}
+.search-btn:hover, .upload-btn:hover, .pay-btn:hover {
+  background: var(--primary-dark);
+}
+.btn-danger {
+  background: var(--danger);
+}
+.btn-danger:hover {
+  background: #a71d2a;
+}
+.toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 2rem;
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  font-size: 1.1rem;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 500px) {
+  .room-card, .card { padding: 1rem 0.5rem; }
+} 

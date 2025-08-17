@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Room - Homify</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div style="font-weight:700;font-size:1.3rem;letter-spacing:1px;">Homify</div>
+        <div class="nav-links">
+            <a href="owner-dashboard">Dashboard</a>
+            <a href="logout">Logout</a>
+            <a href="index.html">Home</a>
+        </div>
+    </div>
+    <div class="container" style="max-width:480px;margin-top:7rem;">
+        <div class="card" style="text-align:center;">
+            <h2 style="color:#007bff;">Upload Room</h2>
+            <form action="UploadRoomServlet" method="post" enctype="multipart/form-data">
+                <label for="roomName">Room Name:</label>
+                <input type="text" id="roomName" name="roomName" required>
+
+                <label for="location">Location:</label>
+                <select id="location" name="location" required>
+                    <option value="Dhaka">Dhaka</option>
+                    <option value="Rajshahi">Rajshahi</option>
+                    <option value="Chottogram">Chottogram</option>
+                    <option value="Cumilla">Cumilla</option>
+                    <option value="Sirajgang">Sirajgang</option>
+                    <option value="Bogura">Bogura</option>
+                </select>
+
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="3" required></textarea>
+
+                <div class="dropdown" id="featuresDropdown">
+                    <button type="button" class="dropdown-btn" onclick="toggleDropdown()">Select Room Features</button>
+                    <div class="dropdown-content">
+                        <label><input type="checkbox" value="Fan" onchange="toggleFeature(this)"> Fan</label>
+                        <label><input type="checkbox" value="AC" onchange="toggleFeature(this)"> AC</label>
+                        <label><input type="checkbox" value="1 Bed" onchange="toggleFeature(this)"> 1 Bed</label>
+                        <label><input type="checkbox" value="2 Beds" onchange="toggleFeature(this)"> 2 Beds</label>
+                        <label><input type="checkbox" value="Attached Bath" onchange="toggleFeature(this)"> Attached Bath</label>
+                        <label><input type="checkbox" value="Balcony" onchange="toggleFeature(this)"> Balcony</label>
+                    </div>
+                </div>
+                <input type="hidden" id="featuresHidden" name="features">
+
+                <label for="price">Price ($):</label>
+                <input type="number" id="price" name="price" min="0" step="0.01" required>
+
+                <label for="distanceUniversity">Distance from University (km):</label>
+                <input type="number" id="distanceUniversity" name="distanceUniversity" min="0" step="0.1" required>
+
+                <label for="image">Room Image:</label>
+                <input type="file" id="image" name="image" accept="image/*">
+
+                <input type="submit" value="Upload Room" class="btn">
+            </form>
+        </div>
+    </div>
+    <script>
+        function toggleDropdown() {
+            document.getElementById('featuresDropdown').classList.toggle('open');
+        }
+        document.addEventListener('click', function(e) {
+            var dropdown = document.getElementById('featuresDropdown');
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+        function toggleFeature(checkbox) {
+            var desc = document.getElementById('description');
+            var featuresHidden = document.getElementById('featuresHidden');
+            var features = [];
+            var checkboxes = document.querySelectorAll('.dropdown-content input[type="checkbox"]');
+            checkboxes.forEach(function(cb) {
+                if (cb.checked) features.push(cb.value);
+            });
+            // Update hidden input for backend
+            featuresHidden.value = features.join(',');
+            // Update description
+            var descText = desc.value;
+            // Remove all previous features from description
+            descText = descText.replace(/\n?Features: .*/g, '');
+            if (features.length > 0) {
+                descText += (descText ? '\n' : '') + 'Features: ' + features.join(', ');
+            }
+            desc.value = descText;
+        }
+    </script>
+</body>
+</html>

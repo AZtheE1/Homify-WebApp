@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error - Homify</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .error-icon {
+            font-size: 4rem;
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+        .error-code {
+            font-size: 2rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .error-message {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="font-weight:700;font-size:1.3rem;letter-spacing:1px;">Homify</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </div>
+    
+    <div class="container" style="max-width:600px;margin-top:7rem;">
+        <div class="card">
+            <div class="error-container">
+                <div class="error-icon">⚠️</div>
+                <div class="error-code" id="errorCode">Error</div>
+                <div class="error-message" id="errorMessage">
+                    Something went wrong. Please try again or contact support if the problem persists.
+                </div>
+                <div class="error-actions">
+                    <a href="index.html" class="btn">Go Home</a>
+                    <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get error details from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorCode = urlParams.get('code') || 'Error';
+        const errorMessage = urlParams.get('message') || 'Something went wrong. Please try again or contact support if the problem persists.';
+        
+        document.getElementById('errorCode').textContent = errorCode;
+        document.getElementById('errorMessage').textContent = errorMessage;
+    </script>
+</body>
+</html> 

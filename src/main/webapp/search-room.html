@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Rooms - Homify</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div style="font-weight:700;font-size:1.3rem;letter-spacing:1px;">Homify</div>
+        <div class="nav-links">
+            <a href="customer-dashboard">Dashboard</a>
+            <a href="logout">Logout</a>
+            <a href="index.html">Home</a>
+        </div>
+    </div>
+    <div class="container" style="max-width:480px;margin-top:7rem;">
+        <div class="card" style="text-align:center;">
+            <h2 style="color:#007bff;">Search Rooms</h2>
+            <form action="SearchRoomsServlet" method="get">
+                <label for="location">Location:</label>
+                <select id="location" name="location">
+                    <option value="">Any</option>
+                    <option value="Dhaka">Dhaka</option>
+                    <option value="Rajshahi">Rajshahi</option>
+                    <option value="Chottogram">Chottogram</option>
+                    <option value="Cumilla">Cumilla</option>
+                    <option value="Sirajgang">Sirajgang</option>
+                    <option value="Bogura">Bogura</option>
+                </select>
+                <label for="features">Features:</label>
+                <div class="dropdown" id="featuresDropdown">
+                    <div class="dropdown-btn" onclick="toggleDropdown()">Select Features</div>
+                    <div class="dropdown-content">
+                        <label><input type="checkbox" value="AC"> AC</label>
+                        <label><input type="checkbox" value="Balcony"> Balcony</label>
+                        <label><input type="checkbox" value="2 Beds"> 2 Beds</label>
+                        <label><input type="checkbox" value="Attached Bath"> Attached Bath</label>
+                        <label><input type="checkbox" value="WiFi"> WiFi</label>
+                        <label><input type="checkbox" value="Kitchen"> Kitchen</label>
+                        <label><input type="checkbox" value="Furnished"> Furnished</label>
+                        <label><input type="checkbox" value="Parking"> Parking</label>
+                    </div>
+                </div>
+                <input type="hidden" id="features" name="features">
+                <label for="maxPrice">Max Price ($):</label>
+                <input type="number" id="maxPrice" name="maxPrice" min="0" step="0.01">
+                <input type="submit" value="Search" class="btn">
+            </form>
+        </div>
+    </div>
+    <script>
+    function toggleDropdown() {
+        document.getElementById('featuresDropdown').classList.toggle('open');
+    }
+    // Update hidden input when checkboxes change
+    document.querySelectorAll('#featuresDropdown input[type=checkbox]').forEach(cb => {
+        cb.addEventListener('change', function() {
+            const selected = Array.from(document.querySelectorAll('#featuresDropdown input[type=checkbox]:checked')).map(cb => cb.value);
+            document.getElementById('features').value = selected.join(', ');
+            // Update dropdown button text
+            document.querySelector('.dropdown-btn').textContent = selected.length ? selected.join(', ') : 'Select Features';
+        });
+    });
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        const dropdown = document.getElementById('featuresDropdown');
+        if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('open');
+        }
+    });
+    </script>
+</body>
+</html>
