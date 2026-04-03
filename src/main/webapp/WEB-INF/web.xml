@@ -2,7 +2,7 @@
   <!-- Security Filter -->
   <filter>
     <filter-name>SecurityFilter</filter-name>
-    <filter-class>Homify.copy.SecurityFilter</filter-class>
+    <filter-class>Homify.SecurityFilter</filter-class>
   </filter>
   <filter-mapping>
     <filter-name>SecurityFilter</filter-name>
@@ -15,7 +15,7 @@
   </session-config>
   <servlet>
     <servlet-name>RegisterServlet</servlet-name>
-    <servlet-class>Homify.copy.RegisterServlet</servlet-class>
+    <servlet-class>Homify.RegisterServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>RegisterServlet</servlet-name>
@@ -24,7 +24,7 @@
 
   <servlet>
     <servlet-name>LoginServlet</servlet-name>
-    <servlet-class>Homify.copy.LoginServlet</servlet-class>
+    <servlet-class>Homify.LoginServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>LoginServlet</servlet-name>
@@ -33,7 +33,7 @@
 
   <servlet>
     <servlet-name>UploadRoomServlet</servlet-name>
-    <servlet-class>Homify.copy.UploadRoomServlet</servlet-class>
+    <servlet-class>Homify.UploadRoomServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>UploadRoomServlet</servlet-name>
@@ -42,7 +42,7 @@
 
   <servlet>
     <servlet-name>ViewRoomsServlet</servlet-name>
-    <servlet-class>Homify.copy.ViewRoomsServlet</servlet-class>
+    <servlet-class>Homify.ViewRoomsServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>ViewRoomsServlet</servlet-name>
@@ -51,7 +51,7 @@
 
   <servlet>
     <servlet-name>SearchRoomsServlet</servlet-name>
-    <servlet-class>Homify.copy.SearchRoomsServlet</servlet-class>
+    <servlet-class>Homify.SearchRoomsServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>SearchRoomsServlet</servlet-name>
@@ -60,7 +60,7 @@
 
   <servlet>
     <servlet-name>BookRoomServlet</servlet-name>
-    <servlet-class>Homify.copy.BookRoomServlet</servlet-class>
+    <servlet-class>Homify.BookRoomServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>BookRoomServlet</servlet-name>
@@ -69,7 +69,7 @@
 
   <servlet>
     <servlet-name>HomeServlet</servlet-name>
-    <servlet-class>Homify.copy.HomeServlet</servlet-class>
+    <servlet-class>Homify.HomeServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>HomeServlet</servlet-name>
@@ -77,7 +77,7 @@
   </servlet-mapping>
     <servlet>
     <servlet-name>OwnerDashboardServlet</servlet-name>
-    <servlet-class>Homify.copy.OwnerDashboardServlet</servlet-class>
+    <servlet-class>Homify.OwnerDashboardServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>OwnerDashboardServlet</servlet-name>
@@ -86,7 +86,7 @@
 
   <servlet>
     <servlet-name>CustomerDashboardServlet</servlet-name>
-    <servlet-class>Homify.copy.CustomerDashboardServlet</servlet-class>
+    <servlet-class>Homify.CustomerDashboardServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>CustomerDashboardServlet</servlet-name>
@@ -95,7 +95,7 @@
 
   <servlet>
     <servlet-name>LogoutServlet</servlet-name>
-    <servlet-class>Homify.copy.LogoutServlet</servlet-class>
+    <servlet-class>Homify.LogoutServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>LogoutServlet</servlet-name>
@@ -104,7 +104,7 @@
 
   <servlet>
     <servlet-name>CancelBookingServlet</servlet-name>
-    <servlet-class>Homify.copy.CancelBookingServlet</servlet-class>
+    <servlet-class>Homify.CancelBookingServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>CancelBookingServlet</servlet-name>
@@ -113,7 +113,7 @@
 
   <servlet>
     <servlet-name>ImageServlet</servlet-name>
-    <servlet-class>Homify.copy.ImageServlet</servlet-class>
+    <servlet-class>Homify.ImageServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>ImageServlet</servlet-name>

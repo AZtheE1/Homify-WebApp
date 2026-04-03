@@ -207,7 +207,9 @@ String pass = "";
 
 ## 👨‍💻 Developer
 
-**Created by**: Md. Abu Zihad (ID: 2352420270)
+**Created by**: Md. Abu Zihad
+**Email**: [azihad783@gmail.com](mailto:azihad783@gmail.com)
+**GitHub**: [AZtheE1](https://github.com/AZtheE1)
 
 ## 📄 License
 
